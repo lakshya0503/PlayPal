@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PlayPal — Find Players for Any Sport</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:," />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg aria-hidden="true" class="logo" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"></circle>
+        <path d="M7 12h10M12 7v10" stroke-width="2" stroke-linecap="round"></path>
+      </svg>
+      <h1>PlayPal</h1>
+    </div>
+    <nav class="actions">
+      <button id="openCreate" class="btn primary">Create Lobby</button>
+      <button id="openJoin" class="btn">Join Lobby</button>
+      <button id="openAbout" class="btn ghost">About</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Filters -->
+    <section class="panel" aria-labelledby="filtersTitle">
+      <div class="panel-head">
+        <h2 id="filtersTitle">Find nearby players</h2>
+        <button id="clearFilters" class="link">Clear</button>
+      </div>
+      <form id="filterForm" class="filters" autocomplete="off">
+        <label>
+          <span>Sport</span>
+          <select name="sport" id="filterSport">
+            <option value="">Any</option>
+            <option>Badminton</option>
+            <option>Basketball</option>
+            <option>Cricket</option>
+            <option>Football</option>
+            <option>Table Tennis</option>
+            <option>Tennis</option>
+            <option>Volleyball</option>
+            <option>Running</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>
+          <span>City</span>
+          <input type="text" id="filterCity" name="city" placeholder="e.g., Delhi" />
+        </label>
+        <label>
+          <span>Skill</span>
+          <select id="filterSkill" name="skill">
+            <option value="">Any</option>
+            <option>Beginner</option>
+            <option>Intermediate</option>
+            <option>Advanced</option>
+          </select>
+        </label>
+        <label>
+          <span>Time</span>
+          <select id="filterTime" name="time">
+            <option value="">Any</option>
+            <option>Morning</option>
+            <option>Afternoon</option>
+            <option>Evening</option>
+            <option>Night</option>
+          </select>
+        </label>
+        <button class="btn" type="submit">Apply</button>
+      </form>
+    </section>
+
+    <!-- Lobbies list -->
+    <section class="panel" aria-labelledby="nearbyTitle">
+      <div class="panel-head">
+        <h2 id="nearbyTitle">Open lobbies</h2>
+        <div class="panel-tools">
+          <label class="switch">
+            <input type="checkbox" id="toggleMine" />
+            <span>Only mine</span>
+          </label>
+        </div>
+      </div>
+      <ul id="lobbyList" class="cards" role="list" aria-live="polite"></ul>
+      <p id="emptyState" class="muted" hidden>No lobbies yet. Be the first to create one!</p>
+    </section>
+
+    <!-- Lobby drawer -->
+    <aside id="drawer" class="drawer" aria-hidden="true" aria-labelledby="drawerTitle" role="dialog">
+      <div class="drawer-body">
+        <button class="icon-btn close" id="closeDrawer" aria-label="Close drawer">✕</button>
+        <h2 id="drawerTitle">Lobby</h2>
+        <div id="drawerContent"></div>
+      </div>
+    </aside>
+
+    <!-- Modals -->
+    <dialog id="createModal" class="modal">
+      <form id="createForm" method="dialog" class="modal-body">
+        <h3>Create a lobby</h3>
+        <div class="grid">
+          <label>
+            <span>Sport *</span>
+            <select id="createSport" required>
+              <option disabled selected value="">Select</option>
+              <option>Badminton</option>
+              <option>Basketball</option>
+              <option>Cricket</option>
+              <option>Football</option>
+              <option>Table Tennis</option>
+              <option>Tennis</option>
+              <option>Volleyball</option>
+              <option>Running</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>
+            <span>City *</span>
+            <input id="createCity" required placeholder="e.g., Bengaluru" />
+          </label>
+          <label>
+            <span>Skill *</span>
+            <select id="createSkill" required>
+              <option disabled selected value="">Select</option>
+              <option>Beginner</option>
+              <option>Intermediate</option>
+              <option>Advanced</option>
+            </select>
+          </label>
+          <label>
+            <span>When *</span>
+            <select id="createTime" required>
+              <option disabled selected value="">Select</option>
+              <option>Morning</option>
+              <option>Afternoon</option>
+              <option>Evening</option>
+              <option>Night</option>
+            </select>
+          </label>
+          <label class="col-span-2">
+            <span>Meeting spot</span>
+            <input id="createSpot" placeholder="Court/park/area name" />
+          </label>
+          <label class="col-span-2">
+            <span>Notes</span>
+            <textarea id="createNotes" rows="3" placeholder="Rackets available, need 2 more players, etc."></textarea>
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button class="btn" value="cancel">Cancel</button>
+          <button class="btn primary" value="create" id="createSubmit">Create</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="joinModal" class="modal">
+      <form id="joinForm" method="dialog" class="modal-body">
+        <h3>Join a lobby</h3>
+        <label>
+          <span>Lobby code</span>
+          <input id="joinCode" placeholder="e.g., Q4Z8N2" />
+        </label>
+        <div class="modal-actions">
+          <button class="btn" value="cancel">Cancel</button>
+          <button class="btn primary" value="join" id="joinSubmit">Join</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="aboutModal" class="modal">
+      <div class="modal-body">
+        <h3>About</h3>
+        <p>
+          PlayPal is a front-end–only prototype that helps strangers find partners for any sport.
+          Lobbies live in your browser’s storage, and real-time chat works across tabs/devices that open the same lobby link using
+          the <code>BroadcastChannel</code> API. No server, no logins.
+        </p>
+        <ul class="muted">
+          <li>Share the lobby link (contains the code) to invite others.</li>
+          <li>Use “Report” to flag a lobby (local-only demo).</li>
+          <li>Clear your data from Settings in your browser to reset.</li>
+        </ul>
+        <div class="modal-actions">
+          <button class="btn primary" id="aboutClose">Got it</button>
+        </div>
+      </div>
+    </dialog>
+  </main>
+<script src="script.js"></script>
+</body>
+</html>
